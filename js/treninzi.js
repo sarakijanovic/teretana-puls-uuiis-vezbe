@@ -61,3 +61,16 @@ dugmad.forEach((dugme) => {
     }
   });
 });
+
+// Pretraga po nazivu treninga ili imenu trenera
+const pretraga = document.querySelector("#pretraga");
+
+pretraga.addEventListener("input", () => {          // "input" = na svako slovo
+  const tekst = pretraga.value.toLowerCase();
+  const pronadjeni = treninzi.filter((t) =>
+    t.naziv.toLowerCase().includes(tekst) ||
+    t.trener.toLowerCase().includes(tekst)
+  );
+  // console.log(tekst, pronadjeni);   // provera: šta je otkucano i šta je pronađeno
+  prikaziTreninge(pronadjeni);
+});
