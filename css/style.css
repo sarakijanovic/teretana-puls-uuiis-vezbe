@@ -690,8 +690,28 @@ h3 {
 
 /* Stavke u listi "Moje rezervacije" */
 #lista-rezervacija li {
+  display: flex;                    /* tekst levo, dugme "Otkaži" desno */
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
   padding: 0.75rem 0;
   border-bottom: 1px solid var(--ivica);
+}
+
+.otkazi {
+  background: none;
+  border: 2px solid var(--burgundy);
+  color: var(--burgundy);
+  border-radius: 8px;
+  padding: 0.3rem 0.8rem;
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.otkazi:hover {
+  background: var(--burgundy);
+  color: var(--tekst-na-boji);
 }
 
 /* ---------- 9. Podnožje (GRID) ---------- */

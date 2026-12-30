@@ -114,7 +114,11 @@ function prikaziRezervacije() {
 
   lista.innerHTML = "";
   rezervacije.forEach((r) => {
-    lista.innerHTML += `<li><b>${r.nazivTreninga}</b><br>${r.datum} · ${r.ime}</li>`;
+    lista.innerHTML += `
+      <li>
+        <span><b>${r.nazivTreninga}</b><br>${r.datum} · ${r.ime}</span>
+        <button class="otkazi" data-id="${r.id}">Otkaži</button>
+      </li>`;
   });
   // console.log(rezervacije);   // provera: šta je sačuvano u localStorage
 }
@@ -159,6 +163,30 @@ forma.addEventListener("submit", (e) => {
   potvrda.textContent = `Rezervisano: ${trening.naziv}, ${datum}.`;
   potvrda.className = "potvrda uspeh";
   forma.reset();
+  prikaziRezervacije();
+});
+
+
+// 8. SLUČAJ KORIŠĆENJA: "Otkazuje rezervaciju"
+//    Jedan slušalac na celoj listi hvata klik na bilo koje dugme "Otkaži".
+//    (delegiranje događaja: dugmad nastaju iznova pri svakom iscrtavanju liste,
+//    a lista je uvek tu)
+const listaRezervacija = document.querySelector("#lista-rezervacija");
+
+listaRezervacija.addEventListener("click", (e) => {
+  // console.log(e.target);   // provera: na šta je tačno kliknuto
+
+  if (!e.target.classList.contains("otkazi")) {
+    return;                                    // kliknuto je nešto drugo, ne dugme
+  }
+
+  const id = Number(e.target.dataset.id);      // koja rezervacija (data-id je tekst)
+  const ostale = ucitajRezervacije().filter((r) => r.id !== id);
+  // console.log(id, ostale);   // provera: koja se briše i šta ostaje
+  sacuvajRezervacije(ostale);
+
+  potvrda.textContent = "Rezervacija je otkazana.";
+  potvrda.className = "potvrda uspeh";
   prikaziRezervacije();
 });
 
