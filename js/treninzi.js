@@ -37,3 +37,27 @@ function prikaziTreninge(niz) {
 
 // 4. Pozovi funkciju sa svim treninzima.
 prikaziTreninge(treninzi);
+
+
+// SLUČAJ KORIŠĆENJA: "Pretražuje treninge"
+
+// Filter po kategoriji
+const dugmad = document.querySelectorAll("#filter button");
+
+dugmad.forEach((dugme) => {
+  dugme.addEventListener("click", () => {
+    dugmad.forEach((d) => d.classList.remove("aktivan"));   // skini oznaku sa svih
+    dugme.classList.add("aktivan");                          // označi kliknuto
+
+    const kategorija = dugme.dataset.kategorija;   // čita data-kategorija iz HTML-a
+    // console.log(kategorija);   // provera: šta je pročitano iz data-kategorija
+
+    if (kategorija === "sve") {
+      prikaziTreninge(treninzi);
+    } else {
+      const izabrani = treninzi.filter((t) => t.kategorija === kategorija);
+      // console.log(izabrani);   // provera: nov niz posle filter()
+      prikaziTreninge(izabrani);
+    }
+  });
+});
