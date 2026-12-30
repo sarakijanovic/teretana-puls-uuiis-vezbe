@@ -666,6 +666,28 @@ h3 {
 }
 
 
+/* ---------- Stranica REZERVACIJA: stanja koja dodaje JavaScript ---------- */
+/* Polje sa greškom: klasu "greska" dodaje i skida JS */
+.polje input.greska,
+.polje select.greska {
+  border-color: var(--burgundy);
+  background: #fdf0f2;
+}
+
+/* Poruka ispod dugmeta posle pokušaja rezervacije */
+.potvrda {
+  margin-top: 1rem;
+  font-weight: 700;
+}
+
+.potvrda.uspeh {
+  color: #2f6b3a;
+}
+
+.potvrda.nema-mesta {
+  color: var(--burgundy);
+}
+
 /* ---------- 9. Podnožje (GRID) ---------- */
 .podnozje {
   background: var(--gradijent-tamni);
