@@ -1,0 +1,752 @@
+/* =========================================================
+   TERETANA PULS - stilovi za sve strane sajta
+
+   FLEX ili GRID?
+   - FLEX slaže decu u JEDNOM pravcu: u red (podrazumevano) ili u kolonu.
+     Koristimo ga za zaglavlje, meni, dugmad i red sa pitanjem.
+   - GRID slaže decu u DVE dimenzije: u redove i kolone istovremeno.
+     Koristimo ga za mreže: "Šta dobijaš", "Tri koraka", "O nama", podnožje.
+
+   ZLATNO PRAVILO: display: flex / display: grid pišemo RODITELJU,
+   a raspoređuju se njegova DECA (elementi direktno unutar njega).
+
+   Sadržaj:
+   1. Promenljive          6. Dugmad
+   2. Osnovno              7. Prednosti i koraci   <- GRID
+   3. Zaglavlje  <- FLEX   8. Česta pitanja        <- FLEX
+   4. Hero       <- FLEX   Podstranice: Treninzi, Treneri, Rezervacija
+   5. Sekcije    <- GRID   9. Podnožje             <- GRID
+                           10. Telefon (media query)
+   ========================================================= */
+
+
+/* ---------- 1. Promenljive ---------- */
+/* Boje, gradijenti i fontovi na jednom mestu: promenite vrednost ovde i menja se ceo sajt.
+   Krem pozadina i tamni tekst daju jak kontrast i na slabijem projektoru. */
+:root {
+  --krem: #fbf4e8;
+  --krem-tamniji: #f3e6d2;
+  --bela: #fffdf9;
+  --ivica: #d9c3a5;
+
+  --burgundy: #7d1530;
+  --burgundy-tamna: #4a0b1c;
+  --roze: #c2415f;
+  --zlatna: #c9973f;
+  --svetla-zlatna: #ffd9a8;
+
+  --tekst: #1e1418;
+  --tekst-prigusen: #4a3b40;
+  --tekst-na-boji: #fff8ee;
+
+  /* Gradijent = postepeni prelaz između boja */
+  --gradijent-glavni: linear-gradient(135deg, #7d1530 0%, #a3243d 55%, #c2415f 100%);
+  --gradijent-tamni: linear-gradient(160deg, #4a0b1c 0%, #7d1530 100%);
+  --gradijent-krem: linear-gradient(180deg, #fbf4e8 0%, #f3e6d2 100%);
+  --gradijent-traka: linear-gradient(90deg, #7d1530, #c2415f, #c9973f);
+
+  --senka: 0 8px 24px rgba(74, 11, 28, 0.10);
+
+  --font-naslovi: "Oswald", "Arial Narrow", sans-serif;
+  --font-tekst: "Inter", "Segoe UI", Arial, sans-serif;
+
+  --zaobljenje: 14px;
+  --sirina: 1100px;
+}
+
+
+/* ---------- 2. Osnovno ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--krem);
+  color: var(--tekst);
+  font-family: var(--font-tekst);
+  font-size: 17px;                  /* malo veći tekst za projektor */
+  line-height: 1.6;
+}
+
+a {
+  color: var(--burgundy);
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+/* Okvir drži sadržaj u sredini ekrana, najviše 1100px širok. */
+.okvir {
+  max-width: var(--sirina);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+
+/* ---------- 3. Zaglavlje i navigacija (FLEX) ---------- */
+.zaglavlje {
+  background: var(--bela);
+  border-bottom: 4px solid;
+  border-image: var(--gradijent-traka) 1;   /* donja ivica u gradijentu */
+  position: sticky;                 /* zaglavlje ostaje na vrhu dok skrolujemo */
+  top: 0;
+  z-index: 10;
+}
+
+.zaglavlje .okvir {
+  display: flex;                    /* deca (logo, dugme, nav) staju u JEDAN RED */
+  justify-content: space-between;   /* GLAVNA osa (levo–desno): prvo dete skroz levo,
+                                       poslednje skroz desno, višak prostora između */
+  align-items: center;              /* POPREČNA osa (gore–dole): deca vertikalno
+                                       centrirana u visini zaglavlja */
+  height: 72px;
+}
+
+.logo {
+  font-family: var(--font-naslovi);
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--burgundy);
+}
+
+.logo span {
+  color: var(--zlatna);
+}
+
+.meni {
+  display: flex;                    /* stavke liste (li) u red, umesto jedna ispod druge */
+  gap: 1.75rem;                     /* razmak IZMEĐU stavki; ne treba margin na svakoj */
+}
+
+.meni a {
+  color: var(--tekst);
+  font-weight: 600;
+  padding: 0.3rem 0;
+  border-bottom: 3px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.meni a:hover,
+.meni a.aktivna {
+  color: var(--burgundy);
+  border-bottom-color: var(--burgundy);
+}
+
+/* Dugme za meni na telefonu: za sada skriveno, oživljavamo ga u JS-u. */
+.dugme-meni {
+  display: none;
+  background: none;
+  border: 2px solid var(--burgundy);
+  color: var(--burgundy);
+  font-size: 1.4rem;
+  padding: 0.2rem 0.7rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+
+/* ---------- 4. Hero (FLEX za dugmad) ---------- */
+/* Pozadina je od dva sloja: zlatni "odsjaj" gore desno preko glavnog burgundy gradijenta. */
+.hero {
+  background:
+    radial-gradient(circle at 85% 15%, rgba(201, 151, 63, 0.40), transparent 45%),
+    var(--gradijent-glavni);
+  color: var(--tekst-na-boji);
+  padding: 7rem 0 6rem;
+}
+
+.hero h1 {
+  font-family: var(--font-naslovi);
+  font-size: 3.6rem;
+  line-height: 1.1;
+  text-transform: uppercase;
+  max-width: 650px;
+}
+
+.hero h1 span {
+  color: var(--svetla-zlatna);
+}
+
+.hero p {
+  color: #fbe7dc;
+  font-size: 1.15rem;
+  max-width: 520px;
+  margin: 1.25rem 0 2rem;
+}
+
+.hero .nadnaslov {
+  color: var(--svetla-zlatna);
+}
+
+.hero-dugmad {
+  display: flex;                    /* dva dugmeta jedno pored drugog */
+  gap: 1rem;                        /* razmak između dugmadi */
+  flex-wrap: wrap;                  /* ako nema mesta (telefon), drugo dugme pređe
+                                       u novi red umesto da se zgnječi */
+}
+
+
+/* ---------- 5. Sekcije i naslovi (GRID za "O nama") ---------- */
+.sekcija {
+  padding: 4.5rem 0;
+}
+
+.sekcija-tamnija {
+  background: var(--gradijent-krem);
+  border-top: 1px solid var(--ivica);
+  border-bottom: 1px solid var(--ivica);
+}
+
+h2 {
+  font-family: var(--font-naslovi);
+  font-size: 2.3rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 0.5rem;
+}
+
+/* Kratka linija u gradijentu ispod svakog naslova sekcije */
+h2::after {
+  content: "";
+  display: block;
+  width: 70px;
+  height: 5px;
+  margin-top: 0.6rem;
+  border-radius: 3px;
+  background: var(--gradijent-traka);
+}
+
+h3 {
+  font-family: var(--font-naslovi);
+  font-size: 1.4rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  color: var(--burgundy);
+}
+
+.nadnaslov {
+  color: var(--burgundy);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.uvod {
+  color: var(--tekst-prigusen);
+  max-width: 600px;
+  margin: 1rem 0 2.5rem;
+}
+
+/* "O nama": tekst levo, brojke desno */
+.dva-dela {
+  display: grid;                    /* deca se slažu u mrežu */
+  grid-template-columns: 1fr 1fr;   /* DVE kolone; fr = "deo slobodnog prostora",
+                                       1fr 1fr = dva jednaka dela */
+  gap: 3rem;                        /* razmak između kolona */
+  align-items: center;              /* kolone vertikalno centrirane jedna prema drugoj */
+}
+
+/* Tri kućice sa brojkama. Ovo je GRID UNUTAR GRIDA:
+   .statistika je dete od .dva-dela, a ima svoju mrežu. */
+.statistika {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);  /* isto što i 1fr 1fr 1fr, samo kraće */
+  gap: 1rem;
+}
+
+.statistika div {
+  background: var(--gradijent-glavni);
+  color: var(--tekst-na-boji);
+  border-radius: var(--zaobljenje);
+  padding: 1.6rem 1rem;
+  text-align: center;
+  box-shadow: var(--senka);
+}
+
+.statistika strong {
+  display: block;
+  font-family: var(--font-naslovi);
+  font-size: 2.4rem;
+  color: var(--svetla-zlatna);
+}
+
+.statistika span {
+  color: #fbe7dc;
+  font-size: 0.9rem;
+}
+
+
+/* ---------- 6. Dugmad ---------- */
+.dugme {
+  display: inline-block;
+  background: var(--gradijent-glavni);
+  color: var(--tekst-na-boji);
+  border: 2px solid var(--burgundy);
+  padding: 0.75rem 1.6rem;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.dugme:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--senka);
+}
+
+.dugme-obrub {
+  background: transparent;
+  color: var(--tekst);
+  border-color: var(--tekst);
+}
+
+/* Dugmad na burgundy pozadini (hero): krem dugme i dugme sa krem obrubom */
+.hero .dugme {
+  background: var(--krem);
+  color: var(--burgundy);
+  border-color: var(--krem);
+}
+
+.hero .dugme-obrub {
+  background: transparent;
+  color: var(--tekst-na-boji);
+  border-color: var(--tekst-na-boji);
+}
+
+
+/* ---------- 7. Prednosti i koraci (GRID) ---------- */
+/* Ista klasa .mreza-3 stoji na DVE sekcije ("Šta dobijaš" i "Tri koraka"),
+   pa jedno pravilo sređuje obe. */
+.mreza-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);  /* tri jednake kolone */
+  gap: 1.25rem;
+}
+
+.prednost,
+.korak {
+  background: var(--bela);
+  border: 1px solid var(--ivica);
+  border-top: 6px solid var(--burgundy);
+  border-radius: var(--zaobljenje);
+  padding: 1.75rem;
+  box-shadow: var(--senka);
+}
+
+.prednost p,
+.korak p {
+  color: var(--tekst-prigusen);
+  margin-top: 0.5rem;
+}
+
+/* Broj koraka obojen gradijentom: gradijent je pozadina, a vidi se samo kroz slova */
+.korak-broj {
+  display: inline-block;
+  font-family: var(--font-naslovi);
+  font-size: 2.8rem;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+  background: var(--gradijent-glavni);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+
+/* ---------- 8. Česta pitanja (FLEX) ---------- */
+.pitanja {
+  max-width: 750px;
+}
+
+.pitanje {
+  border-bottom: 1px solid var(--ivica);
+}
+
+.pitanje-naslov {
+  width: 100%;
+  background: none;
+  border: none;
+  color: var(--tekst);
+  font-family: var(--font-tekst);
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-align: left;
+  padding: 1.2rem 0;
+  cursor: pointer;
+  display: flex;                    /* tekst pitanja i znak + u jednom redu */
+  justify-content: space-between;   /* pitanje skroz levo, + skroz desno */
+}
+
+/* Znak + koji CSS sam dodaje posle teksta pitanja */
+.pitanje-naslov::after {
+  content: "+";
+  color: var(--burgundy);
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.odgovor {
+  color: var(--tekst-prigusen);
+  padding-bottom: 1.2rem;
+}
+
+
+/* ---------- Naslov podstranica (Treninzi, Treneri, Rezervacija) ---------- */
+.naslov-strane {
+  padding: 4rem 0 3rem;
+}
+
+
+/* ---------- Stranica TRENINZI: filter i pretraga (FLEX) ---------- */
+.alati {
+  display: flex;                    /* filter i pretraga u jednom redu */
+  justify-content: space-between;   /* filter levo, pretraga desno */
+  align-items: center;
+  flex-wrap: wrap;                  /* na uskom ekranu pretraga pređe u novi red */
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.filter {
+  display: flex;                    /* dugmad filtera u red */
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filter button {
+  background: var(--bela);
+  color: var(--tekst);
+  border: 2px solid var(--ivica);
+  padding: 0.5rem 1.1rem;
+  border-radius: 20px;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filter button:hover,
+.filter button.aktivan {
+  background: var(--gradijent-glavni);
+  border-color: var(--burgundy);
+  color: var(--tekst-na-boji);
+}
+
+.pretraga {
+  background: var(--bela);
+  border: 2px solid var(--ivica);
+  color: var(--tekst);
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  width: 260px;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.pretraga:focus {
+  outline: none;
+  border-color: var(--burgundy);
+}
+
+.brojac {
+  color: var(--tekst-prigusen);
+  font-size: 0.95rem;
+  margin-bottom: 1.25rem;
+}
+
+
+/* ---------- Stranica TRENINZI: kartice (GRID + FLEX) ---------- */
+.lista-treninga {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+                                    /* onoliko kolona koliko stane, svaka bar 240px;
+                                       višak prostora se deli na jednake delove */
+  gap: 1.25rem;
+}
+
+.kartica {
+  background: var(--bela);
+  border: 1px solid var(--ivica);
+  border-top: 6px solid var(--burgundy);
+  border-radius: var(--zaobljenje);
+  padding: 1.5rem;
+  box-shadow: var(--senka);
+  display: flex;                    /* sadržaj kartice jedan ispod drugog */
+  flex-direction: column;
+  gap: 0.75rem;
+  transition: transform 0.2s;
+}
+
+.kartica:hover {
+  transform: translateY(-4px);
+}
+
+.oznaka {
+  align-self: flex-start;           /* oznaka široka koliko i tekst, ne cela kartica */
+  background: #f3d6dd;
+  color: var(--burgundy-tamna);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 0.2rem 0.7rem;
+  border-radius: 20px;
+}
+
+.detalji {
+  color: var(--tekst-prigusen);
+  font-size: 0.95rem;
+}
+
+.kartica-dno {
+  display: flex;                    /* cena levo, broj mesta desno */
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: auto;                 /* gura dno kartice na dno, i kad je tekst kraći */
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--ivica);
+}
+
+.cena {
+  font-family: var(--font-naslovi);
+  font-size: 1.4rem;
+  color: var(--burgundy);
+  white-space: nowrap;
+}
+
+.mesta {
+  color: var(--tekst-prigusen);
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.kartica .dugme {
+  text-align: center;
+}
+
+
+/* ---------- Stranica TRENERI (GRID) ---------- */
+.lista-trenera {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.25rem;
+}
+
+.trener {
+  background: var(--bela);
+  border: 1px solid var(--ivica);
+  border-top: 6px solid var(--burgundy);
+  border-radius: var(--zaobljenje);
+  padding: 2rem 1.5rem;
+  text-align: center;
+  box-shadow: var(--senka);
+}
+
+.inicijali {
+  width: 90px;
+  height: 90px;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  background: var(--gradijent-glavni);
+  color: var(--tekst-na-boji);
+  box-shadow: var(--senka);
+  display: flex;                    /* inicijali tačno u centru kruga */
+  justify-content: center;
+  align-items: center;
+  font-family: var(--font-naslovi);
+  font-size: 2rem;
+}
+
+.trener .specijalnost {
+  color: var(--burgundy);
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin: 0.3rem 0 0.75rem;
+}
+
+.trener p {
+  color: var(--tekst-prigusen);
+  font-size: 0.95rem;
+}
+
+
+/* ---------- Stranica REZERVACIJA: forma (GRID) ---------- */
+.rezervacija-raspored {
+  display: grid;
+  grid-template-columns: 2fr 1fr;   /* forma duplo šira od "Moje rezervacije" */
+  gap: 2rem;
+  align-items: start;
+}
+
+.forma,
+.moje-rezervacije {
+  background: var(--bela);
+  border: 1px solid var(--ivica);
+  border-radius: var(--zaobljenje);
+  padding: 2rem;
+  box-shadow: var(--senka);
+}
+
+.forma h2,
+.moje-rezervacije h2 {
+  font-size: 1.6rem;
+  margin-bottom: 1.5rem;
+}
+
+.polja {
+  display: grid;
+  grid-template-columns: 1fr 1fr;   /* polja forme u dve kolone */
+  gap: 1.25rem;
+}
+
+.polje-celo {
+  grid-column: 1 / -1;              /* od prve do poslednje linije = preko obe kolone */
+}
+
+.polje label {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+
+.polje input,
+.polje select,
+.polje textarea {
+  width: 100%;
+  background: var(--krem);
+  border: 2px solid var(--ivica);
+  color: var(--tekst);
+  padding: 0.7rem 0.9rem;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.polje input:focus,
+.polje select:focus,
+.polje textarea:focus {
+  outline: none;
+  border-color: var(--burgundy);
+  background: var(--bela);
+}
+
+/* Mesto za poruku o grešci: popunjavamo ga iz JS-a */
+.poruka {
+  display: block;
+  min-height: 1.2rem;
+  color: var(--burgundy);
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-top: 0.3rem;
+}
+
+.forma .dugme {
+  margin-top: 1.5rem;
+}
+
+.prazno {
+  color: var(--tekst-prigusen);
+}
+
+.napomena {
+  color: var(--tekst-prigusen);
+  font-size: 0.88rem;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--ivica);
+}
+
+
+/* ---------- 9. Podnožje (GRID) ---------- */
+.podnozje {
+  background: var(--gradijent-tamni);
+  color: var(--tekst-na-boji);
+  border-top: 5px solid;
+  border-image: var(--gradijent-traka) 1;
+  padding: 3rem 0 1.5rem;
+  margin-top: 4rem;
+}
+
+.podnozje-kolone {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;  /* tri kolone u odnosu 2:1:1 –
+                                          prva (logo i opis) duplo šira od ostalih */
+  gap: 2rem;
+}
+
+.podnozje .logo {
+  color: var(--tekst-na-boji);
+}
+
+.podnozje h4 {
+  font-family: var(--font-naslovi);
+  font-weight: 500;
+  font-size: 1.15rem;
+  color: var(--svetla-zlatna);
+  margin-bottom: 0.75rem;
+}
+
+.podnozje p,
+.podnozje li {
+  color: #f3e2da;
+  font-size: 0.92rem;
+}
+
+.autorska {
+  text-align: center;
+  color: #e6cfc6;
+  font-size: 0.8rem;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 248, 238, 0.25);
+}
+
+
+/* ---------- 10. Telefon: ekrani uži od 700px ---------- */
+/* Sve u ovom bloku važi SAMO kad je ekran uži od 700px.
+   Probajte: F12 → ikonica telefona → izaberite npr. iPhone. */
+@media (max-width: 700px) {
+  .zaglavlje .okvir {
+    flex-wrap: wrap;                /* meni sme da pređe u drugi red, ispod logoa */
+    height: auto;                   /* visina se prilagođava sadržaju */
+    padding-top: 0.8rem;
+    padding-bottom: 0.8rem;
+  }
+
+  .meni {
+    width: 100%;                    /* meni zauzima ceo red */
+    justify-content: space-between; /* stavke ravnomerno raspoređene po širini */
+    gap: 0.5rem;
+    margin-top: 0.6rem;
+    font-size: 0.9rem;
+  }
+
+  .hero {
+    padding: 4rem 0;
+  }
+
+  .hero h1 {
+    font-size: 2.4rem;
+  }
+
+  .dva-dela,
+  .mreza-3,
+  .rezervacija-raspored,
+  .polja,
+  .podnozje-kolone {
+    grid-template-columns: 1fr;     /* sve mreže u JEDNU kolonu, jedno ispod drugog */
+  }
+
+  .pretraga {
+    width: 100%;                    /* pretraga preko cele širine */
+  }
+}
