@@ -688,6 +688,12 @@ h3 {
   color: var(--burgundy);
 }
 
+/* Stavke u listi "Moje rezervacije" */
+#lista-rezervacija li {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--ivica);
+}
+
 /* ---------- 9. Podnožje (GRID) ---------- */
 .podnozje {
   background: var(--gradijent-tamni);

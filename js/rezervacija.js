@@ -105,6 +105,21 @@ function imaMesta(idTreninga, datum) {
 }
 
 
+// 6. Prikaz liste "Moje rezervacije"
+function prikaziRezervacije() {
+  const rezervacije = ucitajRezervacije();
+  const lista = document.querySelector("#lista-rezervacija");
+
+  document.querySelector("#prazno").hidden = rezervacije.length > 0;
+
+  lista.innerHTML = "";
+  rezervacije.forEach((r) => {
+    lista.innerHTML += `<li><b>${r.nazivTreninga}</b><br>${r.datum} · ${r.ime}</li>`;
+  });
+  // console.log(rezervacije);   // provera: šta je sačuvano u localStorage
+}
+
+
 // 7. Klik na "Rezerviši" - ceo BPMN proces
 forma.addEventListener("submit", (e) => {
   e.preventDefault();               // ne šalji formu i ne osvežavaj stranicu
@@ -144,4 +159,9 @@ forma.addEventListener("submit", (e) => {
   potvrda.textContent = `Rezervisano: ${trening.naziv}, ${datum}.`;
   potvrda.className = "potvrda uspeh";
   forma.reset();
+  prikaziRezervacije();
 });
+
+
+// Pri otvaranju stranice prikaži već sačuvane rezervacije
+prikaziRezervacije();
