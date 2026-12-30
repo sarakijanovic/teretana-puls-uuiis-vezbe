@@ -84,6 +84,27 @@ function proveriPodatke() {
 }
 
 
+// 4. Čuvanje u pregledaču (localStorage čuva samo tekst, zato JSON)
+function ucitajRezervacije() {
+  return JSON.parse(localStorage.getItem("rezervacije")) || [];   // || [] = ako još nema ničega
+}
+
+function sacuvajRezervacije(rezervacije) {
+  localStorage.setItem("rezervacije", JSON.stringify(rezervacije));
+}
+
+
+// 5. BPMN odluka "Ima mesta?"
+function imaMesta(idTreninga, datum) {
+  const trening = treninzi.find((t) => t.id === idTreninga);
+  const zauzeto = ucitajRezervacije().filter(
+    (r) => r.idTreninga === idTreninga && r.datum === datum
+  ).length;
+  // console.log(zauzeto, trening.mesta);   // provera: zauzeto od ukupno mesta
+  return zauzeto < trening.mesta;
+}
+
+
 // 7. Klik na "Rezerviši" - ceo BPMN proces
 forma.addEventListener("submit", (e) => {
   e.preventDefault();               // ne šalji formu i ne osvežavaj stranicu
@@ -94,5 +115,33 @@ forma.addEventListener("submit", (e) => {
     return;
   }
 
-  // console.log("Podaci su ispravni");
+  const idTreninga = Number(forma.trening.value);   // value iz forme je uvek tekst
+  const datum = forma.datum.value;
+  // console.log(idTreninga, typeof idTreninga);   // provera: broj, a ne tekst
+
+  if (!imaMesta(idTreninga, datum)) {   // "Ima mesta?" → ne
+    potvrda.textContent = "Nažalost, za taj termin nema slobodnih mesta.";
+    potvrda.className = "potvrda nema-mesta";
+    return;
+  }
+
+  // "Sačuvaj rezervaciju"
+  const trening = treninzi.find((t) => t.id === idTreninga);
+  const rezervacije = ucitajRezervacije();
+  rezervacije.push({
+    id: Date.now(),                 // broj milisekundi: uvek drugačiji, pa služi kao identifikator
+    idTreninga: idTreninga,
+    nazivTreninga: trening.naziv,
+    ime: forma.ime.value.trim(),
+    email: forma.email.value.trim(),
+    telefon: forma.telefon.value.trim(),
+    datum: datum
+  });
+  sacuvajRezervacije(rezervacije);
+  // console.log(localStorage.getItem("rezervacije"));   // provera: rezervacije kao JSON tekst
+
+  // "Vidi potvrdu"
+  potvrda.textContent = `Rezervisano: ${trening.naziv}, ${datum}.`;
+  potvrda.className = "potvrda uspeh";
+  forma.reset();
 });
